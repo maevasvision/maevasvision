@@ -1426,7 +1426,7 @@
         <div class="pillar-card">
           <div>
             <h3>Consultas Oraculares</h3>
-            <p>Sessões livres por tempo (30min a 1h30) ou 15 tiragens temáticas fechadas, incluindo métodos autorais como <em>Balança de Maat</em> e <em>Encruzilhada de Hermes</em>.</p>
+            <p>Sessões livres por tempo (30min a 1h30) ou 16 tiragens temáticas fechadas, incluindo métodos autorais como <em>Balança de Maat</em> e <em>Encruzilhada de Hermes</em>.</p>
           </div>
           <button class="pillar-link" onclick="navigateToPortfolioItem('sec-taro')">
             Explorar tiragens & valores →
@@ -1525,7 +1525,7 @@
       <button class="sub-pill" onclick="scrollToPortfolioBlock('sec-politica', this)">Política de Atendimento</button>
     </div>
 
-    <!-- BLOCO 1: CONSULTAS ORACULARES (SESSÃO POR TEMPO + 15 TIRAGENS) -->
+    <!-- BLOCO 1: CONSULTAS ORACULARES (SESSÃO POR TEMPO + 16 TIRAGENS) -->
     <section class="portfolio-block" id="sec-taro">
       <div class="eyebrow">categoria 01 · consultas oraculares</div>
       <h2 class="section-title">Sessão de Consulta por Tempo</h2>
@@ -1577,7 +1577,7 @@
       <p class="section-sub">Filtre por tema para encontrar a estrutura ideal para a sua pergunta.</p>
 
       <div class="theme-filters" id="themeFilters">
-        <button class="theme-btn active" data-theme="all">Todas (15)</button>
+        <button class="theme-btn active" data-theme="all">Todas (16)</button>
         <button class="theme-btn" data-theme="autoral">Autorais</button>
         <button class="theme-btn" data-theme="amor">Amor</button>
         <button class="theme-btn" data-theme="caminhos">Caminhos & Vida</button>
@@ -1699,6 +1699,53 @@
 const WA_LINK = "https://wa.me/message/SMSGZJKS5GVSL1";
 
 const SPREADS = [
+  {
+    id: 'panorama-2027-essencial',
+    name: "Panorama 2027 · Plano Essencial",
+    autoral: false,
+    theme: 'caminhos',
+    cards: 8,
+    price: "R$80",
+    shortDesc: "Energia predominante do ano, acontecimentos, desafios, área de destaque, orientação e tendências em 4 áreas.",
+    intro: "Leitura estruturada de 8 cartas para mapear as energias centrais, desafios, orientações e tendências do seu ano de 2027.",
+    positions: [
+      {num: "1", label: "Energia predominante do ano"},
+      {num: "2", label: "Principais acontecimentos e desafios"},
+      {num: "3", label: "Área de maior destaque"},
+      {num: "4", label: "Orientação para o novo ciclo"},
+      {num: "5", label: "Tendência no amor"},
+      {num: "6", label: "Tendência no dinheiro"},
+      {num: "7", label: "Tendência no trabalho"},
+      {num: "8", label: "Tendência na vida pessoal"}
+    ],
+    diagram: [],
+    noDiagramText: "Este método não possui disposição fixa de cartas.",
+    closing: "Você recebe um mapa claro das principais energias, desafios e tendências de 2027 no amor, dinheiro, trabalho e vida pessoal."
+  },
+  {
+    id: 'panorama-2027-completo',
+    name: "Panorama 2027 · Plano Completo",
+    autoral: false,
+    theme: 'caminhos',
+    cards: 20,
+    price: "R$120",
+    shortDesc: "Todas as 8 cartas do Plano Essencial + 12 cartas mensais (uma para cada mês de 2027).",
+    intro: "A leitura mais completa para o seu ano: reúne toda a estrutura do Plano Essencial (8 cartas) somada a 12 cartas mensais — uma para cada mês de 2027.",
+    positions: [
+      {num: "1", label: "Energia predominante do ano"},
+      {num: "2", label: "Principais acontecimentos e desafios"},
+      {num: "3", label: "Área de maior destaque"},
+      {num: "4", label: "Orientação para o novo ciclo"},
+      {num: "5", label: "Tendência no amor"},
+      {num: "6", label: "Tendência no dinheiro"},
+      {num: "7", label: "Tendência no trabalho"},
+      {num: "8", label: "Tendência na vida pessoal"},
+      {num: "9–20", label: "12 cartas mensais (uma para cada mês de 2027)", badge: "×12"}
+    ],
+    diagram: [],
+    noDiagramText: "Este método não possui disposição fixa de cartas.",
+    closing: "Você recebe o panorama completo das tendências gerais de 2027 somado à previsão mês a mês de janeiro a dezembro."
+  },
   {
     id: 'pergunta-objetiva',
     name: "Pergunta objetiva",
@@ -1856,31 +1903,6 @@ const SPREADS = [
       {x:28, y:74, n:6}, {x:72, y:74, n:7}, {x:50, y:88, n:8}
     ],
     closing: "Você entende como se vê, como é percebida e que potencial ainda não usa no seu desenvolvimento pessoal."
-  },
-  {
-    id: 'solteiros',
-    name: "Solteiros",
-    autoral: false,
-    theme: 'amor',
-    cards: 6,
-    price: "R$32",
-    shortDesc: "O que atrapalha no momento atual e como tende a chegar a próxima pessoa.",
-    intro: "Voltada para quem está solteiro: o que atrapalha no momento atual e como tende a chegar a próxima pessoa.",
-    positions: [
-      {num: "1", label: "O que atrapalha"},
-      {num: "2", label: "Bloqueio emocional"},
-      {num: "3", label: "Momento atual"},
-      {num: "4", label: "Como vai ser a próxima pessoa"},
-      {num: "5", label: "Como ela chega"},
-      {num: "6", label: "Conselho"}
-    ],
-    diagram: [
-      {x:25, y:20, n:1}, {x:75, y:20, n:2},
-      {x:50, y:46, n:3},
-      {x:25, y:72, n:4}, {x:75, y:72, n:5},
-      {x:50, y:88, n:6}
-    ],
-    closing: "Você entende o que atrapalha, o momento atual e como tende a chegar a próxima pessoa."
   },
   {
     id: 'analise-de-casal',
@@ -2308,9 +2330,12 @@ function renderSpreads(theme = 'all') {
             </div>
             <p class="spread-intro">${s.intro}</p>
           </div>
-          <div class="spread-body">
-            <div class="spread-diagram">${diagHtml}</div>
-            <div class="spread-positions">${posHtml || '<div class="pos-text" style="color:var(--cream-dim);font-style:italic;">Tiragem livre direcionada diretamente à sua pergunta, sem posições fixas pré-determinadas.</div>'}</div>
+          <div class="spread-body" ${s.diagram.length === 0 ? 'style="grid-template-columns: 1fr;"' : ''}>
+            ${s.diagram.length > 0 ? `<div class="spread-diagram">${diagHtml}</div>` : ''}
+            <div class="spread-positions">
+              ${posHtml}
+              ${s.diagram.length === 0 ? `<div class="pos-text" style="color:var(--cream-dim);font-style:italic;margin-top:${posHtml ? '6px' : '0'};">${s.noDiagramText || 'Tiragem livre direcionada diretamente à sua pergunta, sem posições fixas pré-determinadas.'}</div>` : ''}
+            </div>
           </div>
         </div>
         <div class="spread-footer">
