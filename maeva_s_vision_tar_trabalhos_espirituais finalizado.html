@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maeva's Vision — Tarô & Trabalhos Espirituais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-void: #170307;
+    --bg-wine: #2f0912;
+    --bg-wine-2: #420e19;
+    --bg-card: #380c15;
+    --bg-card-2: #28070f;
+    --line: #5c1c26;
+    --line-soft: #4a1620;
+    --crimson: #e6415a;
+    --crimson-2: #c92e46;
+    --gold: #e9c48c;
+    --gold-soft: #c9a06c;
+    --cream: #f4e7d6;
+    --cream-dim: #cbb2a9;
+    --rose: #f0b8c2;
+    --shadow: 0 20px 50px rgba(0, 0, 0, .5);
+    --radius: 18px;
+    --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(110% 50% at 50% 0%, #4e1322 0%, rgba(23, 3, 7, 0) 62%),
+      radial-gradient(80% 40% at 85% 90%, rgba(66, 14, 25, 0.45) 0%, transparent 70%),
+      var(--bg-void);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ESTRELAS SUTIS AO FUNDO */
+  .ambient-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 14% 18%, rgba(233, 196, 140, 0.35), transparent),
+      radial-gradient(1.5px 1.5px at 84% 14%, rgba(233, 196, 140, 0.28), transparent),
+      radial-gradient(1px 1px at 26% 55%, rgba(240, 184, 194, 0.25), transparent),
+      radial-gradient(1.5px 1.5px at 76% 68%, rgba(233, 196, 140, 0.3), transparent),
+      radial-gradient(1px 1px at 45% 84%, rgba(233, 196, 140, 0.22), transparent);
+  }
+
+  /* =========================================================
+     CABEÇALHO FIXO COM 3 COLUNAS
+     ========================================================= */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+    background: rgba(23, 3, 7, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(92, 28, 38, 0.75);
+    padding: 10px 16px;
+  }
+
+  .header-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-left {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .hamburger-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(56, 12, 21, 0.85);
+    border: 1px solid var(--line);
+    color: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0;
+  }
+  .hamburger-btn:hover {
+    border-color: var(--gold);
+    background: var(--bg-wine-2);
+  }
+  .hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  .header-center {
+    text-align: center;
+  }
+
+  .brand-home-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    transition: var(--transition);
+  }
+  .brand-home-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+  .brand-home-btn .title-main {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(19px, 4vw, 24px);
+    color: #ffe9c9;
+    letter-spacing: 0.02em;
+  }
+  .brand-home-btn .title-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--rose);
+    letter-spacing: 0.16em;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .quick-portfolio-btn {
+    background: linear-gradient(135deg, rgba(233, 196, 140, 0.16), rgba(201, 160, 108, 0.08));
+    border: 1px solid var(--gold-soft);
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .quick-portfolio-btn:hover,
+  .quick-portfolio-btn.active {
+    background: var(--gold);
+    color: var(--bg-void);
+    border-color: var(--gold);
+  }
+
+  /* =========================================================
+     CAIXA LATERAL (DRAWER / GAVETA)
+     ========================================================= */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 1, 3, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .drawer-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .side-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(88vw, 390px);
+    background: linear-gradient(180deg, #27060e 0%, #170307 100%);
+    border-right: 1px solid var(--line);
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 16px 0 48px rgba(0, 0, 0, 0.75);
+  }
+  .side-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(47, 9, 18, 0.65);
+  }
+  .drawer-head-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    color: var(--cream);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .drawer-close:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 40px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .drawer-category {
+    margin-bottom: 12px;
+    background: rgba(42, 8, 16, 0.65);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .drawer-cat-header {
+    width: 100%;
+    background: linear-gradient(90deg, var(--bg-wine-2), var(--bg-card));
+    border: none;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition);
+  }
+  .drawer-cat-header:hover {
+    background: linear-gradient(90deg, #521220, var(--bg-wine-2));
+  }
+  .drawer-cat-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .drawer-cat-chevron {
+    color: var(--rose);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    transition: transform 0.25s ease;
+  }
+  .drawer-category.collapsed .drawer-cat-chevron {
+    transform: rotate(-90deg);
+  }
+  .drawer-category.collapsed .drawer-cat-list {
+    display: none;
+  }
+
+  .drawer-cat-list {
+    padding: 8px;
+    display: grid;
+    gap: 6px;
+    border-top: 1px solid rgba(92, 28, 38, 0.55);
+  }
+
+  .drawer-item {
+    width: 100%;
+    background: rgba(23, 3, 7, 0.55);
+    border: 1px solid rgba(92, 28, 38, 0.5);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition);
+    display: block;
+  }
+  .drawer-item:hover {
+    background: var(--bg-wine-2);
+    border-color: var(--gold-soft);
+    transform: translateX(3px);
+  }
+  .drawer-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .drawer-item-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--cream);
+  }
+  .drawer-item-badge {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--bg-void);
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .drawer-item-price {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 11.5px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .drawer-item-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14.5px;
+    color: var(--cream-dim);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  /* =========================================================
+     CONTAINER & VIEWS PRINCIPAIS
+     ========================================================= */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 125px;
+  }
+
+  .view-section {
+    display: none;
+    animation: viewFade 0.35s ease forwards;
+  }
+  .view-section.active {
+    display: block;
+  }
+  @keyframes viewFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DESTAQUE DOURADO AO NAVEGAR PELO MENU LATERAL */
+  @keyframes goldHighlight {
+    0% {
+      box-shadow: 0 0 0 2px var(--gold), 0 0 28px rgba(233, 196, 140, 0.65);
+      border-color: var(--gold);
+    }
+    70% {
+      box-shadow: 0 0 0 2px var(--gold), 0 0 24px rgba(233, 196, 140, 0.45);
+      border-color: var(--gold);
+    }
+    100% {
+      box-shadow: var(--shadow);
+    }
+  }
+  .highlight-pulse {
+    animation: goldHighlight 2.4s ease-out forwards;
+  }
+
+  /* DIVISOR DE LUAS */
+  .moons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 42px 0;
+    opacity: 0.9;
+  }
+  .moons::before, .moons::after {
+    content: '';
+    height: 1px;
+    width: 52px;
+    background: linear-gradient(90deg, transparent, var(--line));
+  }
+  .moons::after {
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+
+  /* =========================================================
+     VIEW 1: APRESENTAÇÃO & COMO TRABALHO
+     ========================================================= */
+  .hero {
+    text-align: center;
+    padding: 44px 10px 16px;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .lotus {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    display: block;
+    filter: drop-shadow(0 0 14px rgba(233, 196, 140, 0.28));
+  }
+  .brand-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: var(--gold-soft);
+  }
+  h1.brand {
+    margin: 8px 0 6px;
+    line-height: 1;
+  }
+  h1.brand .thin {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(44px, 8vw, 64px);
+    letter-spacing: 0.015em;
+    color: #ffe9c9;
+  }
+  h1.brand em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(20px, 4vw, 26px);
+    display: block;
+    color: var(--rose);
+    margin-top: 4px;
+    letter-spacing: 0.14em;
+  }
+  .tagline {
+    color: var(--cream-dim);
+    font-size: 20.5px;
+    font-style: italic;
+    max-width: 480px;
+    margin: 16px auto 30px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  @media (min-width: 540px) {
+    .hero-actions {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-2));
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 15px 28px;
+    border-radius: 100px;
+    box-shadow: 0 12px 30px rgba(201, 46, 70, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(230, 65, 90, 0.48);
+  }
+
+  .btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(56, 12, 21, 0.78);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--gold-soft);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-outline-gold:hover {
+    background: rgba(233, 196, 140, 0.12);
+    transform: translateY(-2px);
+  }
+
+  /* TÍTULOS DE SEÇÃO */
+  .eyebrow {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--rose);
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  h2.section-title {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 4vw, 30px);
+    color: var(--cream);
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--cream-dim);
+    font-size: 17.5px;
+    font-style: italic;
+    margin: 0 auto 28px;
+    max-width: 600px;
+  }
+
+  /* PILARES COMO EU TRABALHO */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 740px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .pillar-card {
+    background: linear-gradient(165deg, var(--bg-wine-2), var(--bg-card-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+  }
+  .pillar-card:hover {
+    border-color: var(--gold-soft);
+    transform: translateY(-3px);
+  }
+  .pillar-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(233, 196, 140, 0.1);
+    border: 1px solid rgba(233, 196, 140, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .pillar-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--cream);
+    margin: 0 0 8px;
+  }
+  .pillar-card p {
+    font-size: 16.5px;
+    color: var(--cream-dim);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .pillar-link {
+    margin-top: 18px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+  }
+  .pillar-link:hover {
+    color: #fff;
+  }
+
+  /* PASSO A PASSO MAGIA */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+  .step-card {
+    display: flex;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+  }
+  .step-body h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0 0 6px;
+    color: var(--cream);
+  }
+  .step-body p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--cream-dim);
+    line-height: 1.48;
+  }
+  .abate-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(233, 196, 140, 0.1);
+    border: 1px solid var(--gold-soft);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  .portfolio-banner {
+    margin-top: 44px;
+    text-align: center;
+    background: linear-gradient(145deg, var(--bg-wine-2), #25060d);
+    border: 1px solid var(--gold-soft);
+    border-radius: 22px;
+    padding: 36px 24px;
+    box-shadow: var(--shadow);
+  }
+  .portfolio-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #ffe9c9;
+    margin: 0 0 10px;
+  }
+  .portfolio-banner p {
+    color: var(--cream-dim);
+    max-width: 500px;
+    margin: 0 auto 24px;
+    font-size: 18px;
+  }
+
+  /* =========================================================
+     VIEW 2: PORTFÓLIO DE SERVIÇOS & AGENDAMENTO
+     ========================================================= */
+  .portfolio-header {
+    text-align: center;
+    padding: 32px 0 14px;
+  }
+  .portfolio-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 40px);
+    color: #ffe9c9;
+    margin: 4px 0 8px;
+  }
+
+  .sub-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 2px 16px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  @media (min-width: 720px) {
+    .sub-nav { justify-content: center; }
+  }
+  .sub-nav::-webkit-scrollbar { display: none; }
+
+  .sub-pill {
+    flex-shrink: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--cream-dim);
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 9px 16px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .sub-pill:hover {
+    border-color: var(--gold-soft);
+    color: var(--cream);
+  }
+  .sub-pill.active {
+    background: var(--rose);
+    color: var(--bg-void);
+    border-color: var(--rose);
+  }
+
+  .portfolio-block {
+    margin-bottom: 56px;
+  }
+
+  /* SESSÃO POR TEMPO */
+  .price-card {
+    max-width: 660px;
+    margin: 0 auto 36px;
+    background: linear-gradient(165deg, var(--bg-wine-2), var(--bg-card));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px dashed rgba(233, 196, 140, 0.25);
+    font-family: 'Poppins', sans-serif;
+    gap: 12px;
+  }
+  .price-row:last-of-type { border-bottom: none; }
+  .price-row .dur { font-weight: 600; font-size: 16px; color: var(--cream); }
+  .price-row-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .price-row .val { font-weight: 800; font-size: 19px; color: var(--gold); }
+  .mini-book-btn {
+    background: rgba(230, 65, 90, 0.16);
+    border: 1px solid var(--crimson);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .mini-book-btn:hover {
+    background: var(--crimson);
+  }
+  .price-feats { display: grid; gap: 10px; margin-top: 18px; }
+  .price-feats .feat { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: var(--cream-dim); }
+  .price-feats svg { flex-shrink: 0; margin-top: 4px; }
+  .pay-line {
+    margin-top: 18px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--gold-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  /* FILTROS DE TEMA DO TARÔ */
+  .theme-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .theme-btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: rgba(42, 8, 16, 0.85);
+    border: 1px solid var(--line);
+    color: var(--cream-dim);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .theme-btn:hover {
+    border-color: var(--gold-soft);
+    color: var(--cream);
+  }
+  .theme-btn.active {
+    background: rgba(233, 196, 140, 0.2);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* GRID DE TIRAGENS DE TARÔ */
+  .spreads-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 820px) {
+    .spreads-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .spread-card {
+    background: linear-gradient(165deg, var(--bg-wine-2), var(--bg-card-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+  }
+  .spread-card:hover {
+    border-color: var(--gold-soft);
+  }
+  .spread-head { margin-bottom: 14px; }
+  .spread-kicker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .spread-type {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 20px;
+    padding: 2px 9px;
+    opacity: 0.9;
+  }
+  .spread-autoral {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--bg-void);
+    background: var(--gold);
+    border-radius: 20px;
+    padding: 2px 9px;
+  }
+  .spread-count {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: var(--cream-dim);
+    margin-left: auto;
+  }
+  .spread-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .spread-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--cream);
+    margin: 0;
+  }
+  .spread-price {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 15.5px;
+    color: var(--gold);
+  }
+  .spread-intro {
+    font-size: 16px;
+    color: var(--cream-dim);
+    font-style: italic;
+    margin: 0 0 16px;
+    line-height: 1.45;
+  }
+
+  .spread-body {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .spread-diagram {
+    position: relative;
+    width: 128px;
+    height: 162px;
+    flex-shrink: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(233, 196, 140, 0.08), transparent 72%);
+    border: 1px dashed var(--line-soft);
+    border-radius: 12px;
+  }
+  .diagram-card {
+    position: absolute;
+    width: 24px;
+    height: 34px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(155deg, var(--crimson-2), var(--bg-void));
+    border: 1px solid var(--gold-soft);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  }
+  .diagram-card .dots { display: flex; flex-direction: column; gap: 2px; align-items: center; }
+  .diagram-card .dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); display: block; }
+  .diagram-card .num {
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--bg-void);
+    font-family: 'Poppins', sans-serif;
+    font-size: 8.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .diagram-card .badge {
+    position: absolute;
+    bottom: -7px;
+    right: -9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--rose);
+    background: var(--bg-void);
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    padding: 0 4px;
+  }
+
+  .spread-positions { display: grid; gap: 8px; }
+  .pos-item { display: flex; gap: 8px; align-items: flex-start; }
+  .pos-num {
+    flex-shrink: 0;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 100px;
+    background: var(--gold);
+    color: var(--bg-void);
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .pos-text { font-size: 15px; color: var(--cream); line-height: 1.35; }
+  .pos-text .pos-badge { font-size: 11px; color: var(--rose); font-family: 'Poppins', sans-serif; margin-left: 4px; }
+
+  .spread-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .spread-closing {
+    font-size: 15px;
+    color: var(--gold-soft);
+    font-style: italic;
+    line-height: 1.42;
+  }
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-2));
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    transition: var(--transition);
+  }
+  .card-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 440px) {
+    .spread-body { grid-template-columns: 1fr; }
+    .spread-diagram { width: 100%; height: 176px; margin: 0 auto 4px; max-width: 240px; }
+  }
+
+  /* GRID DE MAGIAS E JARS */
+  .works-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 680px) {
+    .works-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .work-card {
+    background: linear-gradient(160deg, var(--bg-card), var(--bg-wine));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+  }
+  .work-card:hover {
+    border-color: var(--gold-soft);
+  }
+  .work-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .work-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--cream);
+  }
+  .work-price {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .work-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 12px 0 4px;
+  }
+  .work-desc {
+    font-size: 16px;
+    color: var(--cream-dim);
+    margin: 0;
+    line-height: 1.45;
+  }
+  .work-note {
+    font-size: 13.5px;
+    color: var(--rose);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .work-action {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(92, 28, 38, 0.5);
+  }
+  .work-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(233, 196, 140, 0.08);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .work-btn:hover {
+    background: var(--gold);
+    color: var(--bg-void);
+  }
+
+  .jar-feed {
+    background: linear-gradient(145deg, var(--bg-wine-2), var(--bg-card));
+    border: 1px solid var(--gold-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 16px;
+    transition: var(--transition);
+  }
+  .jar-feed-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .jar-feed p {
+    font-size: 15.5px;
+    color: var(--cream-dim);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* POLÍTICA DE ATENDIMENTO */
+  .policy-wrap {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+  details.policy {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  details.policy summary {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--cream);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.policy summary::-webkit-details-marker { display: none; }
+  details.policy summary::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 400;
+    margin-left: 12px;
+  }
+  details.policy[open] summary::after { content: '–'; }
+  details.policy p { font-size: 15.5px; color: var(--cream-dim); margin: 12px 0 2px; line-height: 1.5; }
+  details.policy ul { margin: 10px 0 2px; padding-left: 18px; }
+  details.policy li { font-size: 15.5px; color: var(--cream-dim); margin-bottom: 5px; line-height: 1.45; }
+
+  /* RODAPÉ & BARRA FIXA WHATSAPP */
+  .footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 40px;
+  }
+  .footer-note {
+    font-size: 14px;
+    color: var(--cream-dim);
+    opacity: 0.85;
+    max-width: 540px;
+    margin: 14px auto 0;
+    line-height: 1.5;
+  }
+  .footer-brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold-soft);
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-top: 20px;
+  }
+
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: flex;
+    justify-content: center;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, rgba(23, 3, 7, 0.98) 55%, rgba(23, 3, 7, 0));
+    pointer-events: none;
+  }
+  .sticky-cta a {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-2));
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px 20px;
+    border-radius: 100px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: var(--transition);
+  }
+  .sticky-cta a:hover {
+    transform: translateY(-2px);
+  }
+  .sticky-cta svg { width: 19px; height: 19px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="ambient-stars"></div>
+
+<!-- =========================================================
+     CABEÇALHO FIXO (3 COLUNAS)
+     ========================================================= -->
+<header class="top-header">
+  <div class="header-grid">
+    <div class="header-left">
+      <button class="hamburger-btn" id="openDrawerBtn" aria-label="Abrir menu de serviços">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="header-center">
+      <button class="brand-home-btn" onclick="switchView('view-home')" title="Voltar à página inicial">
+        <span class="title-main">Maeva's</span>
+        <span class="title-sub">VISION</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <button class="quick-portfolio-btn" id="quickPortfolioBtn" onclick="switchView('view-portfolio')">
+        Portfólio
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     CAIXA LATERAL DESLIZANTE (DRAWER)
+     ========================================================= -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<aside class="side-drawer" id="sideDrawer" aria-label="Catálogo rápido">
+  <div class="drawer-head">
+    <span class="drawer-head-title">Catálogo Maeva's Vision</span>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Fechar menu">✕</button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <!-- Preenchido via JavaScript com as 3 abas fechadas por padrão -->
+  </div>
+</aside>
+
+<!-- BOTÃO FLUTUANTE WHATSAPP -->
+<div class="sticky-cta">
+  <a href="https://wa.me/message/SMSGZJKS5GVSL1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.25-8.24M8.53 6.9c-.17 0-.45.06-.68.32-.23.26-.9.87-.9 2.12 0 1.25.92 2.46 1.05 2.63.13.17 1.8 2.86 4.43 3.9 2.19.86 2.64.7 3.11.65.47-.04 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.07-.11-.24-.17-.5-.3-.27-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.26-.67.84-.82 1.01-.15.17-.3.19-.56.06-.27-.13-1.13-.42-2.15-1.33-.8-.7-1.33-1.58-1.49-1.84-.15-.26-.02-.4.12-.53.12-.12.27-.32.4-.47.13-.17.17-.28.26-.47.08-.19.04-.35-.02-.49-.06-.13-.58-1.44-.81-1.97-.2-.5-.42-.44-.58-.45z"/></svg>
+    WhatsApp (87) 98131-5112
+  </a>
+</div>
+
+<div class="wrap">
+
+  <!-- =========================================================
+       VIEW 1: SEÇÃO INICIAL (APRESENTAÇÃO & COMO TRABALHO)
+       ========================================================= -->
+  <main id="view-home" class="view-section active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <svg class="lotus" viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="2.2">
+        <path d="M50 62 C 38 50, 38 30, 50 14 C 62 30, 62 50, 50 62 Z"/>
+        <path d="M50 62 C 34 55, 20 42, 12 26 C 30 26, 44 36, 50 55 Z"/>
+        <path d="M50 62 C 66 55, 80 42, 88 26 C 70 26, 56 36, 50 55 Z"/>
+        <path d="M50 66 C 40 62, 30 63, 24 70 C 34 76, 46 75, 50 66 Z"/>
+        <path d="M50 66 C 60 62, 70 63, 76 70 C 66 76, 54 75, 50 66 Z"/>
+        <line x1="50" y1="62" x2="50" y2="80" stroke-width="2"/>
+      </svg>
+      <div class="brand-eyebrow">Taróloga · Magista</div>
+      <h1 class="brand"><span class="thin">Maeva's</span><em>VISION</em></h1>
+      <p class="tagline">Leituras de tarô e trabalhos espirituais estruturados para a sua pergunta, sua fase, sua vida.</p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="switchView('view-portfolio')">
+          Ver Portfólio de Serviços →
+        </button>
+        <a class="btn-outline-gold" href="https://wa.me/message/SMSGZJKS5GVSL1" target="_blank" rel="noopener">
+          Falar no WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <div class="moons">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1a8 8 0 1 0 0 16A6.5 6.5 0 0 1 9 1Z" fill="var(--gold)"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+    </div>
+
+    <!-- SEÇÃO: COMO EU TRABALHO (3 PILARES) -->
+    <section id="como-trabalho">
+      <div class="eyebrow">ética & fundamento</div>
+      <h2 class="section-title">Como eu trabalho</h2>
+      <p class="section-sub">Condução séria, individualizada e transparente em cada leitura ou ritual.</p>
+
+      <div class="grid-3">
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2"/></svg>
+            </div>
+            <h3>Cartomancia Estruturada</h3>
+            <p>Leituras objetivas ou métodos autorais desenhados para mapear bloqueios, sentimentos, tendências e caminhos reais de ação — sem respostas vagas ou fatalismo.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <h3>Trabalhos Personalizados</h3>
+            <p>Cada feitiço é preparado sob medida conforme a sua situação após diagnóstico oracular prévio, respeitando o livre-arbítrio e sem promessas milagrosas.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Transparência Contratual</h3>
+            <p>Sigilo absoluto em todas as informações compartilhadas e envio prévio de contrato de prestação de serviços para sua segurança e clareza antes de iniciar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="moons">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1a8 8 0 1 0 0 16A6.5 6.5 0 0 1 9 1Z" fill="var(--gold)"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+    </div>
+
+    <!-- VISÃO GERAL DAS 3 ÁREAS DE ATUAÇÃO -->
+    <section id="areas-atuacao">
+      <div class="eyebrow">catálogo completo</div>
+      <h2 class="section-title">Áreas de Atuação</h2>
+      <p class="section-sub">Explore cada frente de atendimento ou abra o menu superior esquerdo para navegar por serviço.</p>
+
+      <div class="grid-3">
+        <div class="pillar-card">
+          <div>
+            <h3>Consultas Oraculares</h3>
+            <p>Sessões livres por tempo (30min a 1h30) ou 15 tiragens temáticas fechadas, incluindo métodos autorais como <em>Balança de Maat</em> e <em>Encruzilhada de Hermes</em>.</p>
+          </div>
+          <button class="pillar-link" onclick="navigateToPortfolioItem('sec-taro')">
+            Explorar tiragens & valores →
+          </button>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <h3>Magias</h3>
+            <p>8 linhas de trabalhos espirituais individualizados: Prosperidade, Aprovações, Amor (sem amarração), Corte de Laços, Glamour, Proteção, Intuição e Azarações.</p>
+          </div>
+          <button class="pillar-link" onclick="navigateToPortfolioItem('sec-magia')">
+            Explorar catálogo de magias →
+          </button>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <h3>Feitiços de Garrafa (Jars)</h3>
+            <p>Trabalhos de atuação contínua — <em>Honey Jar, Money Jar, Glamour Jar e Vinegar Jar</em> — mantidos ativos através de alimentação semanal paga mensalmente.</p>
+          </div>
+          <button class="pillar-link" onclick="navigateToPortfolioItem('sec-jars')">
+            Conhecer os Jars →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="moons">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1a8 8 0 1 0 0 16A6.5 6.5 0 0 1 9 1Z" fill="var(--gold)"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+    </div>
+
+    <!-- PASSO A PASSO: COMO FUNCIONA UMA MAGIA -->
+    <section id="como-funciona">
+      <div class="eyebrow">passo a passo</div>
+      <h2 class="section-title">Como funciona uma magia</h2>
+      <p class="section-sub">Processo claro desde a análise inicial até o acompanhamento pós-ritual.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Consulta pré-magia — R$50</h3>
+            <p>Obrigatória antes da realização de qualquer trabalho espiritual. Analisa a situação apresentada, verifica se o trabalho é adequado para o objetivo e orienta a melhor forma de atuação.</p>
+            <span class="abate-tag">Se o trabalho for contratado, o valor da consulta é abatido do valor final</span>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Execução do trabalho</h3>
+            <p>Preparo, materiais e execução conforme a situação apresentada. O valor já inclui uma tiragem oracular pós-magia, realizada logo após a execução.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Acompanhamento pós-magia — R$96</h3>
+            <p>Após a conclusão do trabalho, é feita uma tiragem inicial gratuita, já inclusa na magia. Depois disso, aguarda-se um período de 14 dias antes do primeiro acompanhamento. O plano mensal inclui três tiragens, realizadas uma por semana, para observar o desenvolvimento do trabalho, possíveis movimentações, bloqueios e eventual indicação de reforço ou ajuste. É contratado junto à magia.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAMADA FINAL PARA O PORTFÓLIO -->
+      <div class="portfolio-banner">
+        <h3>Pronta para escolher sua consulta ou trabalho?</h3>
+        <p>Acesse o Portfólio Completo para visualizar os diagramas das cartas, investimentos detalhados e realizar seu agendamento.</p>
+        <button class="btn-primary" onclick="switchView('view-portfolio')">
+          Abrir Portfólio Completo →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: PORTFÓLIO DE SERVIÇOS & AGENDAMENTO
+       ========================================================= -->
+  <main id="view-portfolio" class="view-section">
+
+    <div class="portfolio-header">
+      <div class="eyebrow">catálogo & agendamento</div>
+      <h1>Portfólio de Serviços</h1>
+      <p class="section-sub" style="margin-bottom: 10px;">Navegue pelas categorias abaixo ou abra o menu lateral no canto superior esquerdo para ir direto a qualquer serviço.</p>
+    </div>
+
+    <!-- BARRA DE NAVEGAÇÃO RÁPIDA DO PORTFÓLIO -->
+    <div class="sub-nav">
+      <button class="sub-pill active" onclick="scrollToPortfolioBlock('sec-taro', this)">Consultas & Tarô</button>
+      <button class="sub-pill" onclick="scrollToPortfolioBlock('sec-magia', this)">Catálogo de Magia</button>
+      <button class="sub-pill" onclick="scrollToPortfolioBlock('sec-jars', this)">Feitiços de Garrafa (Jars)</button>
+      <button class="sub-pill" onclick="scrollToPortfolioBlock('sec-politica', this)">Política de Atendimento</button>
+    </div>
+
+    <!-- BLOCO 1: CONSULTAS ORACULARES (SESSÃO POR TEMPO + 15 TIRAGENS) -->
+    <section class="portfolio-block" id="sec-taro">
+      <div class="eyebrow">categoria 01 · consultas oraculares</div>
+      <h2 class="section-title">Sessão de Consulta por Tempo</h2>
+      <p class="section-sub">Escolha o tempo — as perguntas e métodos dentro da sessão são livres.</p>
+
+      <div class="price-card" id="item-sessao-tempo">
+        <div class="price-row">
+          <div class="dur">30 minutos</div>
+          <div class="price-row-right">
+            <span class="val">R$95</span>
+            <a class="mini-book-btn" href="https://wa.me/message/SMSGZJKS5GVSL1" target="_blank" rel="noopener">Agendar</a>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="dur">1 hora</div>
+          <div class="price-row-right">
+            <span class="val">R$127</span>
+            <a class="mini-book-btn" href="https://wa.me/message/SMSGZJKS5GVSL1" target="_blank" rel="noopener">Agendar</a>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="dur">1h30 minutos</div>
+          <div class="price-row-right">
+            <span class="val">R$170</span>
+            <a class="mini-book-btn" href="https://wa.me/message/SMSGZJKS5GVSL1" target="_blank" rel="noopener">Agendar</a>
+          </div>
+        </div>
+
+        <div class="price-feats">
+          <div class="feat">
+            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--gold)" stroke-width="1.4"/><path d="M5 8l2 2 4-4" stroke="var(--gold)" stroke-width="1.4" fill="none"/></svg>
+            Perguntas ilimitadas e métodos do catálogo durante o tempo contratado
+          </div>
+          <div class="feat">
+            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--gold)" stroke-width="1.4"/><path d="M5 8l2 2 4-4" stroke="var(--gold)" stroke-width="1.4" fill="none"/></svg>
+            Liberdade para explorar novos assuntos conforme a conversa evolui
+          </div>
+          <div class="feat">
+            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--gold)" stroke-width="1.4"/><path d="M5 8l2 2 4-4" stroke="var(--gold)" stroke-width="1.4" fill="none"/></svg>
+            Atendimento no melhor horário agendado para você
+          </div>
+        </div>
+
+        <div class="pay-line">Pix &nbsp;|&nbsp; Crédito &nbsp;|&nbsp; PayPal</div>
+      </div>
+
+      <div class="eyebrow" style="margin-top: 38px;">métodos fechados</div>
+      <h2 class="section-title">Tiragens de Cartomancia</h2>
+      <p class="section-sub">Filtre por tema para encontrar a estrutura ideal para a sua pergunta.</p>
+
+      <div class="theme-filters" id="themeFilters">
+        <button class="theme-btn active" data-theme="all">Todas (15)</button>
+        <button class="theme-btn" data-theme="autoral">Autorais</button>
+        <button class="theme-btn" data-theme="amor">Amor</button>
+        <button class="theme-btn" data-theme="caminhos">Caminhos & Vida</button>
+        <button class="theme-btn" data-theme="objetivas">Objetivas</button>
+      </div>
+
+      <div class="spreads-grid" id="spreadsGrid">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
+    <div class="moons">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1a8 8 0 1 0 0 16A6.5 6.5 0 0 1 9 1Z" fill="var(--gold)"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+    </div>
+
+    <!-- BLOCO 2: CATÁLOGO DE MAGIA -->
+    <section class="portfolio-block" id="sec-magia">
+      <div class="eyebrow">categoria 02 · trabalhos espirituais</div>
+      <h2 class="section-title">Catálogo de Magia</h2>
+      <p class="section-sub">Os valores são variáveis porque cada trabalho é personalizado de acordo com a situação apresentada, o objetivo do trabalho e a complexidade do caso.</p>
+
+      <div class="works-grid" id="magiasGrid">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
+    <div class="moons">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1a8 8 0 1 0 0 16A6.5 6.5 0 0 1 9 1Z" fill="var(--gold)"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+    </div>
+
+    <!-- BLOCO 3: FEITIÇOS DE GARRAFA (JARS) -->
+    <section class="portfolio-block" id="sec-jars">
+      <div class="eyebrow">atuação contínua</div>
+      <h2 class="section-title">Feitiços de Garrafa (Jars)</h2>
+      <p class="section-sub">São feitiços de atuação contínua e eterna, permanecendo ativos até que sejam intencionalmente encerrados pelo consulente após cumprirem seu propósito.</p>
+
+      <div class="works-grid" id="jarsGrid">
+        <!-- Preenchido via JavaScript -->
+      </div>
+
+      <div class="jar-feed" id="item-alimentacao-jars">
+        <div class="jar-feed-top">
+          <span>Alimentação dos Jars</span>
+          <span>R$60 / mês</span>
+        </div>
+        <p>Os jars precisam ser alimentados periodicamente para permanecerem ativos — a alimentação é realizada semanalmente e paga mensalmente, mantendo a conexão e a finalidade do trabalho. Ela não é permanente por obrigação: pode ser encerrada quando o objetivo for alcançado ou quando houver decisão de finalizar o jar. Interromper a alimentação interrompe a atuação do trabalho.</p>
+      </div>
+    </section>
+
+    <div class="moons">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1a8 8 0 1 0 0 16A6.5 6.5 0 0 1 9 1Z" fill="var(--gold)"/></svg>
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--line)" stroke-width="1"/></svg>
+    </div>
+
+    <!-- BLOCO 4: POLÍTICA DE ATENDIMENTO -->
+    <section class="portfolio-block" id="sec-politica">
+      <div class="eyebrow">transparência</div>
+      <h2 class="section-title">Política de Atendimento</h2>
+      <p class="section-sub">Termos, prazos e diretrizes éticas dos atendimentos.</p>
+
+      <div class="policy-wrap">
+        <details class="policy">
+          <summary>O que não é respondido pelo Tarô</summary>
+          <ul>
+            <li>Previsões sobre morte ou comunicação com pessoas falecidas.</li>
+            <li>Diagnósticos de saúde ou interpretação de exames médicos.</li>
+            <li>Questões de natureza estritamente jurídica.</li>
+            <li>Confirmação ou negação de gravidez.</li>
+            <li>Se a pessoa ficará rica, jogos de azar, números de loteria ou promessas financeiras milagrosas.</li>
+            <li>Localização de pessoas desaparecidas ou investigação de crimes.</li>
+          </ul>
+          <p>Essas limitações também observam a legislação brasileira sobre exercício ilegal de profissões da saúde, charlatanismo e curandeirismo.</p>
+        </details>
+
+        <details class="policy">
+          <summary>Prazo de entrega</summary>
+          <p>As tiragens são entregues em até 1 dia útil.</p>
+        </details>
+
+        <details class="policy">
+          <summary>Natureza do serviço e responsabilidade</summary>
+          <p>Tarô e trabalhos espirituais possuem natureza espiritual, religiosa e interpretativa. São uma obrigação de meio, e não de resultado: o compromisso é empregar conhecimento, experiência e técnica durante o atendimento, sem garantir acontecimentos futuros ou resultados específicos.</p>
+          <p>As interpretações apresentadas não constituem ordens, garantias ou determinações. Toda decisão tomada após a consulta é de responsabilidade exclusiva de quem contrata.</p>
+        </details>
+
+        <details class="policy">
+          <summary>Pagamento e confidencialidade</summary>
+          <p>O horário só é reservado após a confirmação do pagamento. Pagamentos por cartão de crédito podem sofrer acréscimo correspondente aos custos da operação, informado antes da confirmação.</p>
+          <p>Todas as informações compartilhadas durante a consulta são tratadas com sigilo, salvo obrigação legal ou determinação judicial em sentido contrário.</p>
+        </details>
+
+        <details class="policy">
+          <summary>Cancelamento e reagendamento</summary>
+          <p>Não há reembolso quando o consulente não gosta do resultado da leitura, discorda das interpretações, esperava respostas diferentes, desiste após o início do atendimento ou falta ao horário agendado sem aviso prévio. O reembolso é feito quando o atendimento não pode ser realizado por responsabilidade exclusiva da contratada, ou por determinação legal aplicável.</p>
+          <p>Reagendamentos podem ser feitos mediante aviso prévio e disponibilidade de agenda.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ COMUM -->
+  <footer class="footer">
+    <p class="footer-note">Ao contratar, um contrato de prestação de serviços é enviado para leitura e aceite antes do início do atendimento.</p>
+    <div class="footer-brand">✧ Maeva's Vision ✧</div>
+  </footer>
+
+</div>
+
+<script>
+// ============================================================
+// DADOS COMPLETOS DO CATÁLOGO
+// ============================================================
+const WA_LINK = "https://wa.me/message/SMSGZJKS5GVSL1";
+
+const SPREADS = [
+  {
+    id: 'pergunta-objetiva',
+    name: "Pergunta objetiva",
+    autoral: false,
+    theme: 'objetivas',
+    cards: 6,
+    price: "1 por R$18, 3 por R$46",
+    shortDesc: "Leitura com 6 cartas. Resposta clara, direta e sem aprofundamentos.",
+    intro: "Leitura com 6 cartas. Resposta clara, direta e sem aprofundamentos, mas muito eficaz.",
+    positions: [],
+    diagram: [
+      {x:22, y:34, n:1}, {x:50, y:34, n:2}, {x:78, y:34, n:3},
+      {x:22, y:65, n:4}, {x:50, y:65, n:5}, {x:78, y:65, n:6}
+    ],
+    closing: "Ao final, você terá sua resposta e saberá se guiar na sua situação."
+  },
+  {
+    id: 'pergunta-detalhada',
+    name: "Pergunta detalhada",
+    autoral: false,
+    theme: 'objetivas',
+    cards: 8,
+    price: "1 por R$28, 3 por R$78",
+    shortDesc: "Leitura com 8 cartas, análise aprofundada do contexto, motivações e tendências.",
+    intro: "Leitura com 8 cartas, análise aprofundada do contexto, motivações, tendências e orientação.",
+    positions: [],
+    diagram: [
+      {x:14, y:32, n:1}, {x:38, y:32, n:2}, {x:62, y:32, n:3}, {x:86, y:32, n:4},
+      {x:14, y:66, n:5}, {x:38, y:66, n:6}, {x:62, y:66, n:7}, {x:86, y:66, n:8}
+    ],
+    closing: "Você terá uma visão completa sobre o que pode acontecer de acordo com a pergunta feita. Possíveis cenários, impedimentos, possibilidades, caminhos e etc."
+  },
+  {
+    id: 'balanca-de-maat',
+    name: "Balança de Maat",
+    autoral: true,
+    theme: 'caminhos',
+    cards: 6,
+    price: "R$57",
+    shortDesc: "Método autoral enxuto para reequilibrar uma situação e melhorar o fluxo atual.",
+    intro: "Uma leitura enxuta para reequilibrar uma situação: mostra onde está a escassez, o que precisa ser equilibrado e até onde é possível agir agora.",
+    positions: [
+      {num: "1", label: "Onde está a escassez"},
+      {num: "2", label: "O que precisa ser equilibrado"},
+      {num: "3", label: "Até onde posso ir"},
+      {num: "4", label: "Quais novidades futuras"},
+      {num: "5", label: "Como fazer o fluxo melhorar"},
+      {num: "6", label: "Como devo lidar com a situação atual"}
+    ],
+    diagram: [
+      {x:22, y:34, n:1}, {x:50, y:18, n:2}, {x:78, y:34, n:3},
+      {x:18, y:70, n:4}, {x:50, y:82, n:5}, {x:82, y:70, n:6}
+    ],
+    closing: "Ao final, você sabe onde equilibrar o que falta, até onde pode agir agora e como melhorar o fluxo da situação."
+  },
+  {
+    id: 'analise-de-caminhos',
+    name: "Análise de Caminhos",
+    autoral: false,
+    theme: 'caminhos',
+    cards: 8,
+    price: "R$51",
+    shortDesc: "Mapeia bloqueios, autossabotagem e o que fortalecer ou cortar diante de uma decisão.",
+    intro: "Mapeia os caminhos diante de uma decisão: o que bloqueia, o que sabota e o que precisa ser fortalecido ou cortado até o alinhamento.",
+    positions: [
+      {num: "1", label: "Bloqueio"},
+      {num: "2", label: "Energia atual"},
+      {num: "3", label: "Influências"},
+      {num: "4", label: "Autossabotagem"},
+      {num: "5", label: "Área da vida afetada"},
+      {num: "6", label: "O que precisa ser cortado"},
+      {num: "7", label: "Fortalecer"},
+      {num: "8", label: "Como me alinhar"}
+    ],
+    diagram: [
+      {x:30, y:18, n:1}, {x:50, y:10, n:2}, {x:70, y:18, n:3},
+      {x:16, y:48, n:4}, {x:50, y:48, n:5}, {x:84, y:48, n:6},
+      {x:32, y:78, n:7}, {x:68, y:78, n:8}
+    ],
+    closing: "Você identifica o que bloqueia, o que sabota, o que cortar e o que fortalecer até se alinhar ao caminho."
+  },
+  {
+    id: 'escolha-de-caminhos',
+    name: "Escolha de Caminhos",
+    autoral: false,
+    theme: 'caminhos',
+    cards: 7,
+    price: "R$63 (+ R$15 a cada acréscimo de torre)",
+    shortDesc: "Avalia energia, pontos positivos, desafios, desenvolvimento e resultado de cada caminho em torres.",
+    intro: "Compara opções ou direções através de torres de 7 cartas por caminho (base para 2 torres; +R$15 por torre adicional), revelando o desenvolvimento e o desfecho de cada escolha.",
+    positions: [
+      {num: "1", label: "Energia atual do caminho"},
+      {num: "2", label: "O que atrai o consulente / pontos positivos"},
+      {num: "3", label: "Desafios"},
+      {num: "4", label: "Tendência de desenvolvimento"},
+      {num: "5·6·7", label: "Resultado do caminho", badge: "×3"}
+    ],
+    diagram: [
+      {x:52, y:22, n:1},
+      {x:24, y:42, n:4},
+      {x:52, y:42, n:2},
+      {x:52, y:62, n:3},
+      {x:30, y:84, n:5},
+      {x:52, y:84, n:6},
+      {x:74, y:84, n:7}
+    ],
+    closing: "Você visualiza com clareza os pontos positivos, os desafios, o desenrolar e o resultado final de cada torre avaliada."
+  },
+  {
+    id: 'mandala-mensal',
+    name: "Mandala Mensal",
+    autoral: false,
+    theme: 'caminhos',
+    cards: 12,
+    price: "R$65",
+    shortDesc: "Panorama amplo do mês atravessando doze áreas da vida — da essência ao destino.",
+    intro: "Um panorama amplo do mês, atravessando doze áreas da vida — da essência ao destino.",
+    positions: [
+      {num: "1", label: "Essência"}, {num: "2", label: "Prosperidade"},
+      {num: "3", label: "Social"}, {num: "4", label: "Afetos"},
+      {num: "5", label: "Ascensão"}, {num: "6", label: "Raízes"},
+      {num: "7", label: "Lar"}, {num: "8", label: "Desejos"},
+      {num: "9", label: "Conhecimento"}, {num: "10", label: "Travessias"},
+      {num: "11", label: "Conexões"}, {num: "12", label: "Destino"}
+    ],
+    diagram: [
+      {x:50, y:14, n:1}, {x:69, y:19, n:2}, {x:83, y:32, n:3}, {x:87, y:50, n:4},
+      {x:83, y:68, n:5}, {x:69, y:81, n:6}, {x:50, y:86, n:7}, {x:31, y:81, n:8},
+      {x:17, y:68, n:9}, {x:13, y:50, n:10}, {x:17, y:32, n:11}, {x:31, y:19, n:12}
+    ],
+    closing: "Uma leitura de doze posições cobrindo essência, prosperidade, vida social, afetos, ascensão, raízes, lar, desejos, conhecimento, travessias, conexões e destino."
+  },
+  {
+    id: 'veu-lunar',
+    name: "Véu Lunar",
+    autoral: false,
+    theme: 'caminhos',
+    cards: 8,
+    price: "R$47",
+    shortDesc: "Autoimagem, percepção social e potenciais ocultos no seu desenvolvimento pessoal.",
+    intro: "Uma leitura sobre autoimagem e percepção: como você se vê, como é vista pelos outros e o que ainda não percebe em si.",
+    positions: [
+      {num: "1", label: "Como me vejo"},
+      {num: "2", label: "Como sou percebida"},
+      {num: "3", label: "Que energia transmito"},
+      {num: "4", label: "Como são os julgamentos"},
+      {num: "5", label: "O que fascina"},
+      {num: "6", label: "Que potencial não uso"},
+      {num: "7", label: "O que não vejo"},
+      {num: "8", label: "Desenvolvimento pessoal"}
+    ],
+    diagram: [
+      {x:28, y:22, n:1}, {x:50, y:12, n:2}, {x:72, y:22, n:3},
+      {x:18, y:48, n:4}, {x:82, y:48, n:5},
+      {x:28, y:74, n:6}, {x:72, y:74, n:7}, {x:50, y:88, n:8}
+    ],
+    closing: "Você entende como se vê, como é percebida e que potencial ainda não usa no seu desenvolvimento pessoal."
+  },
+  {
+    id: 'solteiros',
+    name: "Solteiros",
+    autoral: false,
+    theme: 'amor',
+    cards: 6,
+    price: "R$32",
+    shortDesc: "O que atrapalha no momento atual e como tende a chegar a próxima pessoa.",
+    intro: "Voltada para quem está solteiro: o que atrapalha no momento atual e como tende a chegar a próxima pessoa.",
+    positions: [
+      {num: "1", label: "O que atrapalha"},
+      {num: "2", label: "Bloqueio emocional"},
+      {num: "3", label: "Momento atual"},
+      {num: "4", label: "Como vai ser a próxima pessoa"},
+      {num: "5", label: "Como ela chega"},
+      {num: "6", label: "Conselho"}
+    ],
+    diagram: [
+      {x:25, y:20, n:1}, {x:75, y:20, n:2},
+      {x:50, y:46, n:3},
+      {x:25, y:72, n:4}, {x:75, y:72, n:5},
+      {x:50, y:88, n:6}
+    ],
+    closing: "Você entende o que atrapalha, o momento atual e como tende a chegar a próxima pessoa."
+  },
+  {
+    id: 'analise-de-casal',
+    name: "Análise de Casal",
+    autoral: false,
+    theme: 'amor',
+    cards: 10,
+    price: "R$54",
+    shortDesc: "Compara os dois lados da relação: energia, sentimentos, desafios e tendência futura.",
+    intro: "Compara os dois lados de uma relação: energia atual, sentimentos, desafios e para onde a relação tende a caminhar.",
+    positions: [
+      {num: "1", label: "Energia atual"},
+      {num: "2", label: "Como você está"},
+      {num: "3", label: "Como ele está"},
+      {num: "4", label: "Padrão tóxico"},
+      {num: "5", label: "Tendência futura"},
+      {num: "6", label: "Sentimentos de ambos", badge: "×2"},
+      {num: "7", label: "Intenção"},
+      {num: "8", label: "Desafios"},
+      {num: "9", label: "Conselho"}
+    ],
+    diagram: [
+      {x:50, y:12, n:1}, {x:32, y:28, n:2}, {x:68, y:28, n:3},
+      {x:15, y:48, n:4}, {x:85, y:48, n:5}, {x:50, y:50, n:6, b:'×2'},
+      {x:32, y:72, n:7}, {x:68, y:72, n:8}, {x:50, y:88, n:9}
+    ],
+    closing: "Você enxerga a energia, os sentimentos e os desafios de ambos, além da tendência futura da relação."
+  },
+  {
+    id: 'ficar-ou-partir',
+    name: "Ficar ou Partir",
+    autoral: false,
+    theme: 'amor',
+    cards: 6,
+    price: "R$42",
+    shortDesc: "Para momentos de dúvida no relacionamento: compara razões e sentimentos de ficar ou seguir.",
+    intro: "Para momentos de dúvida na relação: analisa o cenário atual, os motivos e as consequências emocionais de ficar ou partir.",
+    positions: [
+      {num: "1", label: "Situação atual"},
+      {num: "2", label: "Por que ficar?"},
+      {num: "3", label: "Por que partir?"},
+      {num: "4", label: "Como me sentirei se ficar?"},
+      {num: "5", label: "Como me sentirei se partir?"},
+      {num: "6", label: "Tendência do futuro e conselho"}
+    ],
+    diagram: [
+      {x:22, y:25, n:1},
+      {x:78, y:25, n:2},
+      {x:50, y:34, n:5},
+      {x:30, y:58, n:3},
+      {x:70, y:58, n:4},
+      {x:50, y:84, n:6}
+    ],
+    closing: "Você enxerga com clareza o peso de cada escolha, como vai se sentir em cada cenário e o conselho para o futuro."
+  },
+  {
+    id: 'compatibilidade',
+    name: "Compatibilidade",
+    autoral: false,
+    theme: 'amor',
+    cards: 7,
+    price: "R$40",
+    shortDesc: "Avalia o que une o casal, expectativas mútuas, objetivos e postura na relação.",
+    intro: "Analisa a sintonia entre duas pessoas: o ponto de união, o que esperam um do outro e como cada um age dentro de um relacionamento.",
+    positions: [
+      {num: "1", label: "O que os une?"},
+      {num: "2·3", label: "O que esperam um do outro?"},
+      {num: "4·5", label: "Querem o mesmo tipo de relação?"},
+      {num: "6·7", label: "Como cada um se comporta dentro de um relacionamento?"}
+    ],
+    diagram: [
+      {x:50, y:16, n:1},
+      {x:22, y:34, n:2},
+      {x:78, y:34, n:3},
+      {x:16, y:62, n:4},
+      {x:84, y:62, n:5},
+      {x:36, y:84, n:6},
+      {x:64, y:84, n:7}
+    ],
+    closing: "Você compreende o elo que une vocês, se buscam o mesmo tipo de compromisso e como cada lado se comporta na relação."
+  },
+  {
+    id: 'encruzilhada-de-hermes',
+    name: "Encruzilhada de Hermes",
+    autoral: true,
+    theme: 'caminhos',
+    cards: 8,
+    price: "R$68",
+    shortDesc: "Método autoral para vida profissional: bloqueios, destravamento e prosperidade.",
+    intro: "Método autoral voltado à vida profissional: identifica bloqueios, formas de destravar e qual caminho tende a trazer mais realização.",
+    positions: [
+      {num: "1", label: "Bloqueios"},
+      {num: "2", label: "Caminho de ouro"},
+      {num: "3", label: "Como destravar"},
+      {num: "4", label: "Evolução profissional"},
+      {num: "5", label: "Qual vai trazer realização"},
+      {num: "6", label: "A trajetória atual vai gerar frutos"},
+      {num: "7", label: "Que caminho tende a ser próspero"},
+      {num: "8", label: "Qual meu verdadeiro potencial"}
+    ],
+    diagram: [
+      {x:28, y:18, n:1}, {x:50, y:10, n:2}, {x:72, y:18, n:3},
+      {x:16, y:44, n:4}, {x:50, y:44, n:5}, {x:84, y:44, n:6},
+      {x:50, y:68, n:7}, {x:50, y:88, n:8}
+    ],
+    closing: "Você sai com clareza sobre bloqueios, forma de destravar e qual caminho profissional tende a ser mais próspero."
+  },
+  {
+    id: 'templo-do-diabo',
+    name: "Templo do Diabo",
+    autoral: false,
+    theme: 'amor',
+    cards: 7,
+    price: "R$45",
+    shortDesc: "Investiga sinais de traição, insatisfação ou desgaste dentro de uma relação.",
+    intro: "Investiga sinais de traição, insatisfação ou desgaste dentro de uma relação, a partir de sete perguntas diretas.",
+    positions: [
+      {num: "1", label: "Já teve pensamento ou intenção de trair"},
+      {num: "2", label: "Existe traição consumada"},
+      {num: "3", label: "Já falou mal de mim pelas costas"},
+      {num: "4", label: "Teve pensamento de término"},
+      {num: "5", label: "Tem desejo por outras pessoas"},
+      {num: "6", label: "Terceiros podem afetar o relacionamento"},
+      {num: "7", label: "Qual a melhor maneira de lidar com essa situação"}
+    ],
+    diagram: [
+      {x:16, y:26, n:1}, {x:38, y:26, n:2}, {x:62, y:26, n:3}, {x:84, y:26, n:4},
+      {x:28, y:64, n:5}, {x:50, y:64, n:6}, {x:72, y:64, n:7}
+    ],
+    closing: "Sete respostas diretas para entender o que está por trás de uma suspeita e como lidar com a situação."
+  },
+  {
+    id: 'templo-de-afrodite',
+    name: "Templo de Afrodite",
+    autoral: false,
+    theme: 'amor',
+    cards: 11,
+    price: "R$45",
+    shortDesc: "Compara pensamentos, sentimentos e intenções dos dois lados de um vínculo amoroso.",
+    intro: "Compara pensamentos, sentimentos e intenções dos dois lados de um vínculo amoroso, incluindo obstáculos e tendência futura.",
+    positions: [
+      {num: "1", label: "Pensamentos — você"},
+      {num: "2", label: "Sentimentos — você"},
+      {num: "3", label: "Intenções — você"},
+      {num: "4", label: "Conselho"},
+      {num: "5", label: "Obstáculos"},
+      {num: "6", label: "Pensamentos — a outra pessoa"},
+      {num: "7", label: "Sentimentos — a outra pessoa"},
+      {num: "8", label: "Intenções — a outra pessoa"},
+      {num: "9", label: "Tendência futura", badge: "×3"}
+    ],
+    diagram: [
+      {x:18, y:16, n:1}, {x:18, y:46, n:2}, {x:18, y:76, n:3},
+      {x:50, y:30, n:4}, {x:50, y:60, n:5},
+      {x:82, y:16, n:6}, {x:82, y:46, n:7}, {x:82, y:76, n:8},
+      {x:50, y:88, n:9, b:'×3'}
+    ],
+    closing: "Você compara pensamentos, sentimentos e intenções dos dois lados, além dos obstáculos e da tendência futura do vínculo."
+  },
+  {
+    id: 'tirada-do-ex',
+    name: "Tirada do Ex",
+    autoral: false,
+    theme: 'amor',
+    cards: 9,
+    price: "R$40",
+    shortDesc: "Sentimentos envolvidos, chance de retorno e se essa volta realmente convém.",
+    intro: "Para quem ainda pensa no ex: sentimentos envolvidos, chance de retorno e se essa volta realmente convém.",
+    positions: [
+      {num: "1", label: "O que pensa (sentimentos)", badge: "×2"},
+      {num: "2", label: "Pensa em voltar", badge: "×2"},
+      {num: "3", label: "Como ele/a está"},
+      {num: "4", label: "Conselho", badge: "×2"},
+      {num: "5", label: "Me convém", badge: "×2"}
+    ],
+    diagram: [
+      {x:22, y:22, n:1, b:'×2'}, {x:78, y:22, n:2, b:'×2'},
+      {x:50, y:50, n:3},
+      {x:22, y:78, n:4, b:'×2'}, {x:78, y:78, n:5, b:'×2'}
+    ],
+    closing: "Você entende os sentimentos envolvidos, a chance de retorno e se essa volta convém a você."
+  }
+];
+
+const MAGIAS = [
+  {
+    id: 'magia-prosperidade',
+    name: "Feitiços de Prosperidade",
+    price: "R$450–500",
+    desc: "Trabalhos destinados à expansão da vida material e à criação de condições favoráveis para crescimento, estabilidade e oportunidades.",
+    label: "Direcionados para",
+    target: "Abertura de caminhos, sucesso, crescimento financeiro, permanência do dinheiro e desenvolvimento profissional."
+  },
+  {
+    id: 'magia-aprovacoes',
+    name: "Feitiços para Aprovações",
+    price: "R$360–430",
+    desc: "Voltados para situações em que é preciso apresentar bom desempenho ou ser favorecido em um processo de avaliação.",
+    label: "Direcionados para",
+    target: "Provas, seleções, concursos, oportunidades de trabalho e outras situações em que uma decisão externa esteja envolvida — buscando favorecer as condições necessárias para o resultado desejado."
+  },
+  {
+    id: 'magia-amor',
+    name: "Feitiços de Amor",
+    price: "R$430–480",
+    desc: "Trabalhos voltados para questões afetivas.",
+    label: "Direcionados para",
+    target: "Aproximação, atração, comunicação, reconciliação, fortalecimento de vínculo ou desenvolvimento de sentimentos.",
+    note: "Observação: não são realizados trabalhos de amarração."
+  },
+  {
+    id: 'magia-corte-lacos',
+    name: "Corte de Laços",
+    price: "R$350–420",
+    desc: "Destinados a romper ou enfraquecer vínculos, dependências, padrões e situações das quais o consulente deseja se afastar.",
+    label: "Buscam trabalhar",
+    target: "O encerramento e o desapego em relação ao que está sendo cortado."
+  },
+  {
+    id: 'magia-glamour',
+    name: "Feitiços para Glamour",
+    price: "R$385–420",
+    desc: "Trabalhos voltados para magnetismo, autoestima, encanto pessoal e autoconfiança.",
+    label: "Buscam trabalhar",
+    target: "Uma relação mais positiva consigo mesma, podendo também atuar sobre a forma como a pessoa é perceida socialmente."
+  },
+  {
+    id: 'magia-protecao',
+    name: "Feitiços para Proteção",
+    price: "R$470–560",
+    desc: "Proteção contra influências negativas, ataques espirituais, energias nocivas e situações que possam causar prejuízo ao consulente.",
+    label: "Direcionados para",
+    target: "Proteção pessoal, do lar, dos caminhos, dos trabalhos espirituais e da vida cotidiana."
+  },
+  {
+    id: 'magia-intuicao',
+    name: "Feitiços para Intuição",
+    price: "R$480",
+    desc: "Desenvolvimento da percepção intuitiva, sensibilidade espiritual e capacidade de reconhecer sinais, pressentimentos e informações sutis.",
+    label: "Direcionados para",
+    target: "Fortalecimento da intuição, clareza durante práticas divinatórias e desenvolvimento da comunicação com o plano espiritual."
+  },
+  {
+    id: 'magia-azaracoes',
+    name: "Azarações",
+    price: "R$500–575",
+    desc: "Trabalhos direcionados à oposição, enfraquecimento, bloqueio ou retirada da influência de uma pessoa ou situação que esteja causando prejuízo ao consulente.",
+    label: "Observação",
+    target: "A finalidade específica é definida de acordo com o caso apresentado."
+  }
+];
+
+const JARS = [
+  {
+    id: 'jar-honey',
+    name: "Honey Jar",
+    price: "R$230",
+    desc: "Para adoçar e fortalecer relações afetivas, favorecer diálogos e reconciliações, conservar uma boa estrutura na relação e estimular o florescimento de vínculos mais harmoniosos e duradouros."
+  },
+  {
+    id: 'jar-money',
+    name: "Money Jar",
+    price: "R$250",
+    desc: "Para atrair e conservar dinheiro, favorecer oportunidades financeiras, fortalecer a estabilidade material e estimular o crescimento e a prosperidade contínua."
+  },
+  {
+    id: 'jar-glamour',
+    name: "Glamour Jar",
+    price: "R$265",
+    desc: "Para fortalecer o magnetismo pessoal, autoestima e confiança, favorecer uma imagem mais atraente e marcante e estimular reconhecimento, admiração e boas impressões."
+  },
+  {
+    id: 'jar-vinegar',
+    name: "Vinegar Jar",
+    price: "R$315",
+    desc: "Para azedar e enfraquecer relações ou situações indesejadas, favorecer afastamentos, conflitos e desentendimentos, dificultando a continuidade de vínculos ou circunstâncias que se deseja romper."
+  }
+];
+
+// ============================================================
+// RENDERIZAÇÃO DA CAIXA LATERAL (DRAWER) — ABAS INICIAM FECHADAS
+// ============================================================
+function renderDrawer() {
+  const drawerBody = document.getElementById('drawerBody');
+
+  // 1. Consultas Oraculares
+  const consultasItems = [
+    `<button class="drawer-item" onclick="navigateToPortfolioItem('item-sessao-tempo')">
+      <div class="drawer-item-top">
+        <span class="drawer-item-name">Sessão de Consulta por Tempo</span>
+        <span class="drawer-item-price">R$95 · R$127 · R$170</span>
+      </div>
+      <p class="drawer-item-desc">30 min, 1h ou 1h30 com perguntas e métodos ilimitados dentro do tempo.</p>
+    </button>`,
+    ...SPREADS.map(s => `
+      <button class="drawer-item" onclick="navigateToPortfolioItem('card-${s.id}', true)">
+        <div class="drawer-item-top">
+          <span class="drawer-item-name">${s.name}${s.autoral ? '<span class="drawer-item-badge">Autoral</span>' : ''}</span>
+          <span class="drawer-item-price">${s.price}</span>
+        </div>
+        <p class="drawer-item-desc">${s.shortDesc}</p>
+      </button>
+    `)
+  ].join('');
+
+  // 2. Magias
+  const magiasItems = MAGIAS.map(m => `
+    <button class="drawer-item" onclick="navigateToPortfolioItem('card-${m.id}')">
+      <div class="drawer-item-top">
+        <span class="drawer-item-name">${m.name}</span>
+        <span class="drawer-item-price">${m.price}</span>
+      </div>
+      <p class="drawer-item-desc">${m.desc}</p>
+    </button>
+  `).join('');
+
+  // 3. Jars
+  const jarsItems = [
+    ...JARS.map(j => `
+      <button class="drawer-item" onclick="navigateToPortfolioItem('card-${j.id}')">
+        <div class="drawer-item-top">
+          <span class="drawer-item-name">${j.name}</span>
+          <span class="drawer-item-price">${j.price}</span>
+        </div>
+        <p class="drawer-item-desc">${j.desc}</p>
+      </button>
+    `),
+    `<button class="drawer-item" onclick="navigateToPortfolioItem('item-alimentacao-jars')">
+      <div class="drawer-item-top">
+        <span class="drawer-item-name">Alimentação dos Jars</span>
+        <span class="drawer-item-price">R$60 / mês</span>
+      </div>
+      <p class="drawer-item-desc">Manutenção semanal paga mensalmente para manter o jar ativo.</p>
+    </button>`
+  ].join('');
+
+  // Todas iniciam com a classe "collapsed" para não poluir a vista
+  drawerBody.innerHTML = `
+    <div class="drawer-category collapsed" id="cat-consultas">
+      <button class="drawer-cat-header" onclick="toggleDrawerCategory('cat-consultas')">
+        <span class="drawer-cat-title">Consultas Oraculares</span>
+        <span class="drawer-cat-chevron">▾</span>
+      </button>
+      <div class="drawer-cat-list">${consultasItems}</div>
+    </div>
+
+    <div class="drawer-category collapsed" id="cat-magias">
+      <button class="drawer-cat-header" onclick="toggleDrawerCategory('cat-magias')">
+        <span class="drawer-cat-title">Magias</span>
+        <span class="drawer-cat-chevron">▾</span>
+      </button>
+      <div class="drawer-cat-list">${magiasItems}</div>
+    </div>
+
+    <div class="drawer-category collapsed" id="cat-jars">
+      <button class="drawer-cat-header" onclick="toggleDrawerCategory('cat-jars')">
+        <span class="drawer-cat-title">Jars</span>
+        <span class="drawer-cat-chevron">▾</span>
+      </button>
+      <div class="drawer-cat-list">${jarsItems}</div>
+    </div>
+  `;
+}
+
+function toggleDrawerCategory(catId) {
+  document.getElementById(catId).classList.toggle('collapsed');
+}
+
+function openDrawer() {
+  document.getElementById('sideDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('sideDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+
+// ============================================================
+// RENDERIZAÇÃO DOS CARDS DO PORTFÓLIO
+// ============================================================
+function cardDots() {
+  return '<div class="dots"><i></i><i></i><i></i></div>';
+}
+
+function renderSpreads(theme = 'all') {
+  const grid = document.getElementById('spreadsGrid');
+  let list = SPREADS;
+  if (theme === 'autoral') {
+    list = SPREADS.filter(s => s.autoral);
+  } else if (theme !== 'all') {
+    list = SPREADS.filter(s => s.theme === theme);
+  }
+
+  grid.innerHTML = list.map(s => {
+    const posHtml = s.positions.map((p, i) => `
+      <div class="pos-item">
+        <div class="pos-num">${p.num || (i + 1)}</div>
+        <div class="pos-text">${p.label}${p.badge ? `<span class="pos-badge">${p.badge}</span>` : ''}</div>
+      </div>`).join('');
+
+    const diagHtml = s.diagram.map((d, i) => `
+      <div class="diagram-card" style="top:${d.y}%;left:${d.x}%;">
+        ${cardDots()}
+        <div class="num">${d.n || (i + 1)}</div>
+        ${d.b ? `<div class="badge">${d.b}</div>` : ''}
+      </div>`).join('');
+
+    return `
+      <article class="spread-card" id="card-${s.id}">
+        <div>
+          <div class="spread-head">
+            <div class="spread-kicker">
+              <span class="spread-type">Tiragem de Cartomancia</span>
+              ${s.autoral ? '<span class="spread-autoral">Método autoral</span>' : ''}
+              <span class="spread-count">${s.cards} cartas</span>
+            </div>
+            <div class="spread-title-row">
+              <h3 class="spread-name">${s.name}</h3>
+              <div class="spread-price">${s.price}</div>
+            </div>
+            <p class="spread-intro">${s.intro}</p>
+          </div>
+          <div class="spread-body">
+            <div class="spread-diagram">${diagHtml}</div>
+            <div class="spread-positions">${posHtml || '<div class="pos-text" style="color:var(--cream-dim);font-style:italic;">Tiragem livre direcionada diretamente à sua pergunta, sem posições fixas pré-determinadas.</div>'}</div>
+          </div>
+        </div>
+        <div class="spread-footer">
+          <div class="spread-closing">${s.closing}</div>
+          <a class="card-cta" href="${WA_LINK}" target="_blank" rel="noopener">
+            Agendar esta tiragem
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderMagias() {
+  const grid = document.getElementById('magiasGrid');
+  grid.innerHTML = MAGIAS.map(m => `
+    <article class="work-card" id="card-${m.id}">
+      <div>
+        <div class="work-top">
+          <span class="work-name">${m.name}</span>
+          <span class="work-price">${m.price}</span>
+        </div>
+        <p class="work-desc">${m.desc}</p>
+        <div class="work-label">${m.label}</div>
+        <p class="work-desc">${m.target}</p>
+        ${m.note ? `<div class="work-note">${m.note}</div>` : ''}
+      </div>
+      <div class="work-action">
+        <a class="work-btn" href="${WA_LINK}" target="_blank" rel="noopener">Consultar este trabalho</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderJars() {
+  const grid = document.getElementById('jarsGrid');
+  grid.innerHTML = JARS.map(j => `
+    <article class="work-card" id="card-${j.id}">
+      <div>
+        <div class="work-top">
+          <span class="work-name">${j.name}</span>
+          <span class="work-price">${j.price}</span>
+        </div>
+        <p class="work-desc">${j.desc}</p>
+      </div>
+      <div class="work-action">
+        <a class="work-btn" href="${WA_LINK}" target="_blank" rel="noopener">Solicitar Jar</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ============================================================
+// NAVEGAÇÃO ENTRE VIEWS E DESTAQUE DE ITENS
+// ============================================================
+function switchView(viewId, skipScrollTop = false) {
+  document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+  document.getElementById(viewId).classList.add('active');
+
+  const quickBtn = document.getElementById('quickPortfolioBtn');
+  quickBtn.classList.toggle('active', viewId === 'view-portfolio');
+
+  if (!skipScrollTop) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function scrollToPortfolioBlock(blockId, pillBtn) {
+  if (pillBtn) {
+    document.querySelectorAll('.sub-pill').forEach(p => p.classList.remove('active'));
+    pillBtn.classList.add('active');
+  }
+  const el = document.getElementById(blockId);
+  if (el) {
+    const y = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
+
+function navigateToPortfolioItem(elementId, resetTarotFilter = false) {
+  closeDrawer();
+  switchView('view-portfolio', true);
+
+  if (resetTarotFilter) {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === 'all'));
+    renderSpreads('all');
+  }
+
+  setTimeout(() => {
+    const el = document.getElementById(elementId);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+
+      el.classList.remove('highlight-pulse');
+      void el.offsetWidth;
+      el.classList.add('highlight-pulse');
+    }
+  }, 90);
+}
+
+// Eventos dos filtros de tema do Tarô
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSpreads(btn.dataset.theme);
+  });
+});
+
+// Inicialização
+renderDrawer();
+renderSpreads('all');
+renderMagias();
+renderJars();
+</script>
+
+</body>
+</html>
